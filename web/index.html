@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>熱能養生找阿銘｜LINE 官方網站與溫熱保養快篩</title>
+  <meta name="description" content="陪你把溫熱保養融入日常。提供 1 分鐘居家溫熱保養快篩、一對一保養諮詢、到府教學、小班課程與阿銘嚴選居家熱能好物。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- 官方 LINE LIFF SDK（於非 LINE 環境下會自動安全降級為預覽模式） -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部品牌列 -->
+    <header class="top-bar">
+      <div class="brand-mark" id="brand-home-trigger" role="button" tabindex="0">
+        <img src="./assets/mentor-aming.jpg" alt="阿銘頭像" class="brand-avatar" />
+        <div>
+          <p class="brand-title">熱能養生找阿銘</p>
+          <p class="brand-sub" id="greeting-sub">居家溫熱保養顧問</p>
+        </div>
+      </div>
+      <button type="button" class="btn-line-pill" id="top-line-btn">
+        <span>💬</span>
+        <span>找阿銘聊</span>
+      </button>
+    </header>
+
+    <!-- LIFF 連線狀態提示條 -->
+    <div class="liff-status-bar" id="liff-status-bar">
+      <span><span class="liff-dot"></span><span id="liff-mode-text">預覽模式（已內建 LINE LIFF 串接介面）</span></span>
+      <button type="button" class="liff-close" id="liff-bar-close" aria-label="關閉提示">×</button>
+    </div>
+
+    <main>
+      <!-- ==================== 1. 首頁（認識阿銘） ==================== -->
+      <section class="page-section active" id="page-home">
+        <div class="hero-card">
+          <img src="./assets/hero-wellness.jpg" alt="居家溫熱養生茶與亞麻熱敷情境" class="hero-img" />
+          <div class="hero-overlay">
+            <span class="hero-eyebrow">☀️ 每天 15 分鐘・居家溫熱保養</span>
+            <h1 class="hero-title">把暖意留在日常裡，<br />照顧自己與最愛的家人</h1>
+            <p class="hero-desc">不講艱深術語、不硬推銷。跟著阿銘學會安全、有感又好執行的居家熱能保養法。</p>
+          </div>
+        </div>
+
+        <!-- 主視覺轉換入口：1 分鐘溫熱保養快篩 -->
+        <div class="quiz-banner" id="hero-quiz-cta" role="button" tabindex="0">
+          <div>
+            <span class="quiz-banner-tag">免費互動檢測・約 1 分鐘</span>
+            <h2>測出最適合你的居家溫熱保養法</h2>
+            <p>5 題日常情境快篩，立即取得部位建議與保暖順序</p>
+          </div>
+          <div class="quiz-banner-arrow" aria-hidden="true">→</div>
+        </div>
+
+        <!-- 三大核心服務入口 -->
+        <div class="pillar-grid">
+          <div class="pillar-item" data-jump="booking">
+            <div class="pillar-icon">📅</div>
+            <p class="pillar-title">諮詢・到府</p>
+            <p class="pillar-sub">線上評估與教學</p>
+          </div>
+          <div class="pillar-item" data-jump="shop">
+            <div class="pillar-icon">🔥</div>
+            <p class="pillar-title">熱能好物</p>
+            <p class="pillar-sub">嚴選儀器與保固</p>
+          </div>
+          <div class="pillar-item" data-jump="articles">
+            <div class="pillar-icon">📘</div>
+            <p class="pillar-title">養生乾貨</p>
+            <p class="pillar-sub">每週溫熱小知識</p>
+          </div>
+        </div>
+
+        <!-- 認識阿銘 -->
+        <div class="section-head">
+          <h2>為什麼找阿銘？</h2>
+        </div>
+        <div class="card mentor-card">
+          <img src="./assets/mentor-aming.jpg" alt="熱能養生顧問阿銘" class="mentor-photo" />
+          <div>
+            <h3>哈囉，我是阿銘</h3>
+            <span class="mentor-role">居家熱能保養顧問・實作講師</span>
+            <p>看過太多人買了昂貴工具卻不敢用、或熱敷方式不對反而不舒服。我相信真正好的保養，是<strong>簡單、安全、每天做得到</strong>，而且售後永遠找得到真人問問題。</p>
+          </div>
+        </div>
+
+        <!-- 學員與家庭真實回饋 -->
+        <div class="section-head">
+          <h2>學員與家庭暖心回饋</h2>
+          <button type="button" class="section-link" data-jump="booking">預約聊聊 →</button>
+        </div>
+        <div class="testimonial-list" id="home-testimonials"></div>
+
+        <div style="margin-top: 18px;">
+          <button type="button" class="btn-line" id="home-direct-line-btn">
+            💬 不確定從哪開始？直接私訊阿銘聊聊
+          </button>
+        </div>
+
+        <footer class="compliance-footer">
+          <strong>【溫馨提醒與法規聲明】</strong><br />
+          「熱能養生找阿銘」分享之內容、諮詢與課程皆屬於「日常居家保健與生活放鬆指導」，非屬醫療行為，亦不具診斷、治療或預防疾病之效能；若身體有急性不適或慢性病史，請優先諮詢專業醫師。
+        </footer>
+      </section>
+
+      <!-- ==================== 2. 1 分鐘溫熱保養快篩 ==================== -->
+      <section class="page-section" id="page-quiz">
+        <div class="page-intro">
+          <div class="eyebrow">LIFF 互動檢測</div>
+          <h1>1 分鐘溫熱保養快篩</h1>
+          <p>回答 5 個生活小問題，阿銘幫你整理出專屬暖身部位與每天 15 分鐘保養流程。</p>
+        </div>
+
+        <div id="quiz-container" class="card"></div>
+      </section>
+
+      <!-- ==================== 3. 預約中心（諮詢・到府・課程） ==================== -->
+      <section class="page-section" id="page-booking">
+        <div class="page-intro">
+          <div class="eyebrow">透明安心・絕不強迫推銷</div>
+          <h1>預約阿銘服務與課程</h1>
+          <p>選擇你需要的陪伴方式，送出後將產生專屬 LINE 預約單，由阿銘親自與你確認時段。</p>
+        </div>
+
+        <div class="service-tabs" id="service-tabs"></div>
+        <div class="card" id="service-detail-card"></div>
+
+        <div class="card">
+          <h2 style="margin: 0 0 12px; font-size: 18px;">填寫預約資訊</h2>
+          <form id="booking-form">
+            <div class="form-group">
+              <label class="form-label" for="bk-name">你的稱呼 *</label>
+              <input type="text" id="bk-name" class="form-control" placeholder="例如：林小姐 / 陳先生" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bk-service">想預約的項目 *</label>
+              <select id="bk-service" class="form-control" required>
+                <option value="一對一線上保養諮詢（首次 15 分鐘免費）">一對一線上保養諮詢（首次 15 分鐘免費）</option>
+                <option value="到府溫熱體驗與教學">到府溫熱體驗與教學</option>
+                <option value="居家熱能養生小班實作課">居家熱能養生小班實作課</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bk-city">所在縣市與區域 *</label>
+              <input type="text" id="bk-city" class="form-control" placeholder="例如：新北市板橋區（線上諮詢也歡迎填寫）" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bk-time">方便聯繫或體驗的時段 *</label>
+              <select id="bk-time" class="form-control" required>
+                <option value="平日白天（10:00–17:00）">平日白天（10:00–17:00）</option>
+                <option value="平日晚上（19:00–21:30）">平日晚上（19:00–21:30）</option>
+                <option value="週末上午（09:30–12:00）">週末上午（09:30–12:00）</option>
+                <option value="週末下午（14:00–18:00）">週末下午（14:00–18:00）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bk-note">想聊的日常狀況或給誰使用（選填）</label>
+              <textarea id="bk-note" class="form-control" rows="3" placeholder="例如：想幫 70 歲媽媽找安全的居家保暖方式，或自己晚上雙腳常冰冷"></textarea>
+            </div>
+            <button type="submit" class="btn-line">💬 產生 LINE 預約單並傳送給阿銘</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 熱能好物館 ==================== -->
+      <section class="page-section" id="page-shop">
+        <div class="page-intro">
+          <div class="eyebrow">嚴選安心・阿銘親自教到會</div>
+          <h1>熱能好物與居家精選</h1>
+          <p>每款好物皆以「操作簡單、檢驗安全、售後找得到人」為挑選原則，購買皆附專屬操作指導。</p>
+        </div>
+
+        <div class="filter-row" id="shop-filters">
+          <button type="button" class="filter-pill active" data-cat="all">全部好物</button>
+          <button type="button" class="filter-pill" data-cat="device">居家儀器</button>
+          <button type="button" class="filter-pill" data-cat="pad">入門熱敷</button>
+          <button type="button" class="filter-pill" data-cat="care">溫潤保養</button>
+        </div>
+
+        <div id="product-list"></div>
+
+        <div class="card" style="background: #F6EDE2; border-style: dashed;">
+          <h3 style="margin: 0 0 6px; font-size: 16px;">不確定哪一款適合家裡？</h3>
+          <p style="margin: 0 0 12px; font-size: 14px; color: var(--ink-secondary);">
+            告訴阿銘「主要給誰用、最想照顧的部位與預算」，我幫你客觀分析，真的適合再買！
+          </p>
+          <button type="button" class="btn-outline" id="shop-ask-aming-btn">請阿銘幫我挑選推薦</button>
+        </div>
+      </section>
+
+      <!-- ==================== 5. 養生知識庫 ==================== -->
+      <section class="page-section" id="page-articles">
+        <div class="page-intro">
+          <div class="eyebrow">收藏與轉傳給家人</div>
+          <h1>熱能養生知識庫</h1>
+          <p>阿銘整理的居家溫熱保養避雷重點與睡前暖身法，歡迎點開閱讀並分享給親友！</p>
+        </div>
+
+        <div id="article-list"></div>
+      </section>
+    </main>
+
+    <!-- 底部 5 格導覽列 -->
+    <nav class="bottom-nav" aria-label="主導覽選單">
+      <button type="button" class="nav-item active" data-tab="home">
+        <span class="nav-icon">🏠</span>
+        <span>首頁</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="quiz">
+        <span class="nav-icon">✨</span>
+        <span>免費快篩</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="booking">
+        <span class="nav-icon">📅</span>
+        <span>預約阿銘</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="shop">
+        <span class="nav-icon">🔥</span>
+        <span>熱能好物</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="articles">
+        <span class="nav-icon">📘</span>
+        <span>知識庫</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 共用底部彈窗（商品詳情 / 文章閱讀 / LINE 傳送確認） -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-title">標題</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast 輕提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./liff-bridge.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
