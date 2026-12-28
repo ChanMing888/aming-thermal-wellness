@@ -42,14 +42,20 @@ window.LiffBridge = (function () {
     }
   }
 
+  function normalizeLineId(rawId) {
+    const clean = String(rawId || "@424znlyf").trim().replace(/^@+/, "");
+    return `@${clean}`;
+  }
+
   function buildOaMessageUrl(messageText) {
-    const id = encodeURIComponent((window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId) || "@424znlyf");
+    // LINE 官方規格：oaMessage 網址中的 @ 必須保持原字元，不可編碼成 %40，否則會顯示「無法找到該用戶」
+    const id = normalizeLineId(window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId);
     const text = encodeURIComponent(messageText || "");
     return `https://line.me/R/oaMessage/${id}/?${text}`;
   }
 
   function buildAddFriendUrl() {
-    const id = encodeURIComponent((window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId) || "@424znlyf");
+    const id = normalizeLineId(window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId);
     return `https://line.me/R/ti/p/${id}`;
   }
 
