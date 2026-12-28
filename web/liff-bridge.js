@@ -25,23 +25,31 @@ window.LiffBridge = (function () {
         }
         state.modeLabel = state.inLineClient
           ? "LINE LIFF 已連線"
-          : "LINE LIFF 網頁模式已連線";
+          : "💡 建議於 LINE App 內開啟，可直接自動回傳結果給阿銘";
       } catch (err) {
         console.warn("LIFF init fallback:", err);
-        state.modeLabel = "網頁模式（LIFF 待啟用）";
+        state.modeLabel = "💡 網頁瀏覽模式（點下方按鈕可開啟 LINE 找阿銘）";
       }
     }
     return state;
   }
 
+  function closeWindow() {
+    if (state.initialized && state.inLineClient && typeof window.liff !== "undefined") {
+      try {
+        window.liff.closeWindow();
+      } catch (_) {}
+    }
+  }
+
   function buildOaMessageUrl(messageText) {
-    const id = encodeURIComponent((window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId) || "@amingheat");
+    const id = encodeURIComponent((window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId) || "@424znlyf");
     const text = encodeURIComponent(messageText || "");
     return `https://line.me/R/oaMessage/${id}/?${text}`;
   }
 
   function buildAddFriendUrl() {
-    const id = encodeURIComponent((window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId) || "@amingheat");
+    const id = encodeURIComponent((window.BRAND_CONFIG && window.BRAND_CONFIG.lineOfficialId) || "@424znlyf");
     return `https://line.me/R/ti/p/${id}`;
   }
 
@@ -89,6 +97,7 @@ window.LiffBridge = (function () {
     init,
     getState: () => ({ ...state }),
     sendToLine,
+    closeWindow,
     copyText,
     buildOaMessageUrl,
     buildAddFriendUrl

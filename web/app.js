@@ -67,7 +67,10 @@
   async function handleLineDispatch(title, messageText) {
     const res = await window.LiffBridge.sendToLine(messageText);
     if (res.method === "liff_send") {
-      showToast("已透過 LINE 傳送給阿銘，請回聊天室查看！");
+      showToast("已傳送給阿銘！即將返回 LINE 聊天室...");
+      setTimeout(() => {
+        window.LiffBridge.closeWindow();
+      }, 1200);
       return;
     }
 
@@ -489,16 +492,41 @@
     setupShopFilters();
     renderArticles();
 
-    // 5. 讀取網址參數支援 LINE 圖文選單深層連結（例如 ?tab=booking）
-    const params = new URLSearchParams(window.location.search);
-    const initialTab = params.get("tab");
+    // 5. 解析網址參數與 LIFF liff.state，確保圖文選單深層連結 (?tab=quiz 等) 在 LINE 內外皆正常跳轉
+    function getRequestedTab() {
+      const params = new URLSearchParams(window.location.search);
+      const directTab = params.get("tab");
+      if (directTab) return directTab;
+      const liffStateParam = params.get("liff.state");
+      if (liffStateParam) {
+        const cleanQuery = liffStateParam.includes("?")
+          ? liffStateParam.split("?")[1]
+          : liffStateParam.replace(/^\?/, "");
+        const nestedParams = new URLSearchParams(cleanQuery);
+        return nestedParams.get("tab");
+      }
+      return null;
+    }
+
+    const initialTab = getRequestedTab();
     if (initialTab) {
       switchTab(initialTab);
     }
 
     // 6. 初始化 LINE LIFF
     const liffState = await window.LiffBridge.init();
-    document.getElementById("liff-mode-text").textContent = liffState.modeLabel;
+    const afterInitTab = getRequestedTab();
+    if (afterInitTab && afterInitTab !== state.activeTab) {
+      switchTab(afterInitTab);
+    }
+
+    const statusBar = document.getElementById("liff-status-bar");
+    if (liffState.inLineClient) {
+      // 在真實 LINE App 內開啟時隱藏系統提示列，呈現乾淨原生體驗
+      if (statusBar) statusBar.style.display = "none";
+    } else {
+      document.getElementById("liff-mode-text").textContent = liffState.modeLabel;
+    }
     if (liffState.profileName) {
       document.getElementById("greeting-sub").textContent = `哈囉 ${liffState.profileName}，歡迎回來！`;
     }

@@ -6,11 +6,10 @@
 window.BRAND_CONFIG = {
   brandName: "熱能養生找阿銘",
   tagline: "陪你把溫熱保養融入日常｜諮詢・教學・好物",
-  // 正式上線時，請改成你的 LINE 官方帳號專屬 ID（含 @，例如 "@amingheat"）
-  lineOfficialId: "@amingheat",
-  // 若已於 LINE Developers 建立 LIFF App，請填入 LIFF ID（例如 "1234567890-AbCdEfGh"）
-  // 留空時會自動以「預覽／網頁模式」運行，點擊送出可一鍵複製或跳轉 LINE 聊天室
-  liffId: "",
+  // LINE 官方帳號 ID（已綁定熱能養生找阿銘）
+  lineOfficialId: "@424znlyf",
+  // LINE Developers LIFF ID（已正式啟用）
+  liffId: "2013472416-hStSxW6e",
   serviceAreas: "雙北・桃園・新竹（其他縣市提供線上諮詢與視訊教學）",
   weeklyFreeSlots: 5
 };

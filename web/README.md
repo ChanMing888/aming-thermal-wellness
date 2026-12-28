@@ -14,14 +14,15 @@
 - **Cloudflare Pages** 或 **Netlify** 或 **Vercel**：直接把整個 `web/` 資料夾拖拉上傳，1 分鐘內就會得到一個免費 `https://` 網址。
 - **GitHub Pages**：將 `web/` 推送至 GitHub 專案並開啟 Pages 功能。
 
-## 3. 綁定至 LINE LIFF 與圖文選單（Rich Menu）
-1. 前往 [LINE Developers Console](https://developers.line.biz/) → 建立/選擇你的 LINE Login Channel → 新增 **LIFF App**。
-2. Size 選擇 **Full**，Endpoint URL 填入你部署好的 `https://` 網址，開啟 `chat_message.write` 權限。
-3. 把產生的 **LIFF ID** 貼回 `web/data.js` 的 `liffId` 欄位並重新上傳。
-4. 在 LINE Official Account Manager 設定 **6 格圖文選單** 時，可以直接帶參數導向指定頁面：
-   - 左上（免費快篩）：`https://liff.line.me/你的LIFF_ID?tab=quiz`
-   - 中上（預約阿銘）：`https://liff.line.me/你的LIFF_ID?tab=booking`
-   - 右上（熱能好物）：`https://liff.line.me/你的LIFF_ID?tab=shop`
-   - 左下（認識阿銘）：`https://liff.line.me/你的LIFF_ID?tab=home`
-   - 中下（養生乾貨）：`https://liff.line.me/你的LIFF_ID?tab=articles`
-   - 右下（真人私訊）：類型選「文字」，填入關鍵字 `找阿銘`
+## 3. 已綁定之 LINE LIFF 與 6 格圖文選單（Rich Menu）正式連結
+- **正式官方網站（GitHub Pages）**：`https://chanming888.github.io/aming-thermal-wellness/`
+- **LINE 官方帳號 ID**：`@424znlyf`
+- **LIFF ID**：`2013472416-hStSxW6e`
+
+在 LINE Official Account Manager 設定 **6 格圖文選單** 時，直接貼上以下正式連結即可一鍵開啟對應頁面：
+- 左上（免費快篩）：`https://liff.line.me/2013472416-hStSxW6e?tab=quiz`
+- 中上（預約阿銘）：`https://liff.line.me/2013472416-hStSxW6e?tab=booking`
+- 右上（熱能好物）：`https://liff.line.me/2013472416-hStSxW6e?tab=shop`
+- 左下（認識阿銘）：`https://liff.line.me/2013472416-hStSxW6e?tab=home`
+- 中下（養生乾貨）：`https://liff.line.me/2013472416-hStSxW6e?tab=articles`
+- 右下（真人私訊）：類型選「文字」，填入關鍵字 `找阿銘`
