@@ -10,7 +10,7 @@ window.BRAND_CONFIG = {
   lineOfficialId: "@424znlyf",
   // LINE Developers LIFF ID（已正式啟用）
   liffId: "2013472416-hStSxW6e",
-  serviceAreas: "雙北・桃園・新竹（其他縣市提供線上諮詢與視訊教學）",
+  serviceAreas: "高雄市區（其他地區提供線上諮詢與視訊教學）",
   weeklyFreeSlots: 5
 };
 
@@ -153,7 +153,7 @@ window.SERVICES = [
     price: "體驗示範 NT$1,200 起（依地區調整）",
     description: "不必讓長輩舟車勞頓！阿銘親自攜帶多款安心熱能工具到府示範，手把手教會全家人正確的操作細節與安全守則。",
     highlights: [
-      "服務範圍：雙北・桃園・新竹市區",
+      "服務範圍：高雄市區",
       "現場實作體驗，確認長輩接受度與舒適感",
       "課後享 LINE 30 天專屬操作答疑陪伴"
     ]
